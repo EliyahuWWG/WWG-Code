@@ -155,9 +155,43 @@ describe('analytics never ships a placeholder', () => {
     })
   }
 
-  it('loads no third-party analytics when no ID is configured', () => {
+  // Analytics is attached by JavaScript after first paint, never inlined. The
+  // measurement ID is real now, so this is no longer "nothing is configured" -
+  // it is "measuring the page is not allowed to be the reason the page is
+  // slow". A <script> for either of these appearing in the HTML would mean
+  // that rule had been broken.
+  it('never puts an analytics script in the served HTML', () => {
     const html = read('index.html')
     expect(html).not.toContain('googletagmanager.com/gtag/js')
     expect(html).not.toContain('clarity.ms/tag/')
+  })
+})
+
+// Source, not dist: these hold whether or not the site has been built.
+describe('analytics is actually switched on', () => {
+  // The ID set up on the call of 13 Oct. If it is ever blanked or mistyped the
+  // site keeps working perfectly and silently records nothing, which is the
+  // kind of failure nobody notices for a month.
+  it('carries a real Google measurement ID', () => {
+    const src = readFileSync('src/analytics.js', 'utf8')
+    const m = /const GA_ID = '([^']*)'/.exec(src)
+    expect(m, 'GA_ID is gone from src/analytics.js').toBeTruthy()
+    expect(m[1]).toMatch(/^G-[A-Z0-9]{10}$/)
+  })
+
+  it('carries a real Clarity project ID', () => {
+    const src = readFileSync('src/analytics.js', 'utf8')
+    const m = /const CLARITY_ID = '([^']*)'/.exec(src)
+    expect(m, 'CLARITY_ID is gone from src/analytics.js').toBeTruthy()
+    expect(m[1]).toMatch(/^[a-z0-9]{8,15}$/)
+  })
+
+  // A single-page app changes pages without reloading, so without this call
+  // Google only ever hears about the page someone landed on and every other
+  // page looks unvisited.
+  it('reports a page view on every route change', () => {
+    const app = readFileSync('src/App.jsx', 'utf8')
+    expect(app).toContain("from './analytics'")
+    expect(app).toMatch(/trackPageView\(pathname\)/)
   })
 })

@@ -4,6 +4,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Arrow from './components/Arrow'
 import { CALENDLY } from './data'
+import { trackPageView } from './analytics'
 import { openCalendly, warmCalendly } from './components/useCalendly'
 
 function ScrollToTop() {
@@ -30,6 +31,13 @@ function ScrollToTop() {
     // fade had finished. That was the jank.
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
+
+  // Tell Google about the page they just moved to. Nothing reloads in a
+  // single-page app, so without this only the page someone arrived on is ever
+  // counted. Not in the effect above, which is skipped entirely when there is
+  // a #hash in the URL.
+  useEffect(() => { trackPageView(pathname) }, [pathname])
+
   return null
 }
 

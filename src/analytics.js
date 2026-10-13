@@ -15,10 +15,27 @@
  *   VITE_CLARITY_ID  abcde12345     from clarity.microsoft.com
  *
  * Leave either blank and that tool is simply absent. Nothing breaks.
+ *
+ * One thing worth knowing about the numbers: this is a single-page app, so
+ * moving from the home page to Events never reloads the browser. Google counts
+ * one page view on arrival and would otherwise never hear about the rest of
+ * the visit, making every page except the entry page look unvisited.
+ * trackPageView() below is what tells it, and App.jsx calls it on every route
+ * change.
  */
 
-const GA = (import.meta.env.VITE_GA_ID || '').trim()
-const CLARITY = (import.meta.env.VITE_CLARITY_ID || '').trim()
+// Set up on the call of 13 Oct. Kept here rather than in a Netlify
+// environment variable: a VITE_ value is compiled into the bundle at build
+// time, so putting it there would mean a setting that has to be correct in two
+// places and a rebuild before it takes effect. A measurement ID is public by
+// design - it is visible in the page source of every site that uses one - so
+// there is nothing to protect. An environment variable still wins if one is
+// ever set, which is what makes a staging build able to point somewhere else.
+const GA_ID = 'G-DMBLDW3V0D'
+const CLARITY_ID = 'yx5kzg5kxc'
+
+const GA = (import.meta.env.VITE_GA_ID || GA_ID || '').trim()
+const CLARITY = (import.meta.env.VITE_CLARITY_ID || CLARITY_ID || '').trim()
 
 // Guard against the old placeholders ever creeping back in via a copied .env.
 const isReal = (id, prefix) =>
@@ -42,6 +59,21 @@ function loadClarity(id) {
     const t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i
     const y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y)
   })(window, document, 'clarity', 'script', id)
+}
+
+/**
+ * Report a route change as a page view.
+ *
+ * Safe to call at any time: before analytics has loaded, when no ID is
+ * configured, and during prerendering. In each of those cases it does nothing.
+ */
+export function trackPageView(path) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
+  window.gtag('event', 'page_view', {
+    page_path: path,
+    page_location: window.location.href,
+    page_title: document.title,
+  })
 }
 
 export function initAnalytics() {
