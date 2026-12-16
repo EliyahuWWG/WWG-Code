@@ -145,7 +145,7 @@ export default function Home() {
         <div className="container">
           <div className="sec-head">
             <Reveal><h2 className="h2">Bring God into your next decision.</h2>
-              <p className="mt-2 muted">Five ways to begin. Two of them are free.</p></Reveal>
+              <p className="mt-2 muted">Four ways to begin. One of them is free.</p></Reveal>
           </div>
           <Reveal className="ilist mt-4 draw" stagger={0.08}>
             {offerings.map(o => (

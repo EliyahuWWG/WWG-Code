@@ -20,7 +20,7 @@ export function personSchema() {
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': ORG_ID, name: 'Working With God', description:
-      'Faith-based leadership coaching, a two-day Master’s Class, an introductory webinar, and a free monthly Roundtable, helping Christian business leaders discern divine direction in strategy, hiring, budgets, and timing. Built on the Ten Modes of Elevated Leadership.', url: SITE_URL, email: EMAIL, founder: { '@id': PERSON_ID }, areaServed: [
+      'Faith-based leadership coaching, a two-day Master’s Class, and a free monthly Roundtable, helping Christian business leaders discern divine direction in strategy, hiring, budgets, and timing. Built on the Ten Modes of Elevated Leadership.', url: SITE_URL, email: EMAIL, founder: { '@id': PERSON_ID }, areaServed: [
       { '@type': 'AdministrativeArea', name: 'Northern Virginia' }, { '@type': 'AdministrativeArea', name: 'Washington, DC Metro' }, { '@type': 'Country', name: 'United States' }, ], sameAs: [LINKEDIN, AMAZON, RR_SITE], }
 }
 

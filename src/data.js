@@ -199,16 +199,15 @@ export const pillars = [
 // ---------- Ways to engage (Home), VERBATIM ----------
 export const offerings = [
   {
-    n: "01", title: "Introductory Webinar", tag: "Free", body: "Join me for a 60-minute primer on the Working With God method. You will see how the Ten Modes of Elevated Leadership apply directly to the business challenges you are facing today.", cta: "Register", href: MEETUP, external: true, }, {
-    n: "02", title: "The WWG Roundtable", tag: "Free", body: "If you are in Northern Virginia, come to our third Wednesday meetup. It is two hours together, in person, deepening the practice of inviting God into your daily work.", cta: "Register", href: "/roundtable", external: false, }, {
-    n: "03", title: "Executive Coaching", tag: "", body: "Ready to take the next step into greater leadership? I blend skilled executive coaching with application of the Ten Modes and multiple other frameworks to help you walk through your professional and personal challenges and opportunities. The goal: do your job with excellence, fulfill your personal mission, and live as fully as possible.", cta: "Contact Eliyahu", href: CALENDLY, external: true, calendly: true, }, {
-    n: "04", title: "“Master’s Class” Two-Day Immersion", tag: "", body: "We will spend two days deep in the Ten Modes of Elevated Leadership, so you come away with Godly perspective on your most complex operational matters.", // Per Eliyahu 27 Aug: this goes to the Master's Class section on /services,
+    n: "01", title: "The WWG Roundtable", tag: "Free", body: "If you are in Northern Virginia, come to our third Wednesday meetup. It is two hours together, in person, deepening the practice of inviting God into your daily work.", cta: "Register", href: "/roundtable", external: false, }, {
+    n: "02", title: "Executive Coaching", tag: "", body: "Ready to take the next step into greater leadership? I blend skilled executive coaching with application of the Ten Modes and multiple other frameworks to help you walk through your professional and personal challenges and opportunities. The goal: do your job with excellence, fulfill your personal mission, and live as fully as possible.", cta: "Contact Eliyahu", href: CALENDLY, external: true, calendly: true, }, {
+    n: "03", title: "“Master’s Class” Two-Day Immersion", tag: "", body: "We will spend two days deep in the Ten Modes of Elevated Leadership, so you come away with Godly perspective on your most complex operational matters.", // Per Eliyahu 27 Aug: this goes to the Master's Class section on /services,
     // NOT straight to Calendly. Someone reading about a two-day immersion is not
     // ready to book a time slot yet.
     cta: "Find out more", href: "/services#masters-class", external: false, }, {
     // Fifth way in, per Eliyahu 3 Sep. It was a trailing sentence under the list
     // and read like an afterthought; it is an offering like the rest.
-    n: "05", title: "Read my book", tag: "", body: "Working With God: The Ten Modes of Elevated Leadership. The whole method, in your own time, if you would rather start on your own.",
+    n: "04", title: "Read my book", tag: "", body: "Working With God: The Ten Modes of Elevated Leadership. The whole method, in your own time, if you would rather start on your own.",
     cta: "Read my book", href: "/the-book", external: false,
     cover: { webp: "/book-cover.webp", jpg: "/book-cover.jpg", alt: "Working With God: The Ten Modes of Elevated Leadership, by Dr. Eliyahu Lotzar" }, },
 ];
@@ -342,10 +341,10 @@ export const orgsFull = [
 // Grounded entirely in real, published details. No invented specifics.
 export const faqs = [
   {
-    q: "What is Working With God?", a: "Working With God is a way for Christian leaders to discern divine direction inside their workplace and life decisions. It is built on the Ten Modes of Elevated Leadership from Dr. Eliyahu Lotzar’s book, integrated with decades of business, organizational, academic, and 1:1 experience. It runs as a set of professional services and free events, coaching, a two-day Master’s Class, a monthly webinar, and an in-person Roundtable.", }, {
-    q: "Do I have to be in Northern Virginia to take part?", a: "No. The Roundtable is in-person on the 3rd Wednesday of each month in Chantilly, Virginia. Coaching and the introductory webinar are all available online, so leaders anywhere can work with Eliyahu. And the Master’s Class is a two-day in-person experience that can be facilitated anywhere.", }, {
+    q: "What is Working With God?", a: "Working With God is a way for Christian leaders to discern divine direction inside their workplace and life decisions. It is built on the Ten Modes of Elevated Leadership from Dr. Eliyahu Lotzar’s book, integrated with decades of business, organizational, academic, and 1:1 experience. It runs as a set of professional services and free events, coaching, a two-day Master’s Class, and an in-person Roundtable.", }, {
+    q: "Do I have to be in Northern Virginia to take part?", a: "No. The Roundtable is in-person on the 3rd Wednesday of each month in Chantilly, Virginia. Coaching is available online, so leaders anywhere can work with Eliyahu. And the Master’s Class is a two-day in-person experience that can be facilitated anywhere.", }, {
     q: "Is this about being more religious at work?", a: "No. This is about operational decisions: strategy, hiring, budgets, timing, risk. It’s also about personal life decisions. I’m here to help you increase your leadership agility, professionally and personally moving where God leads as He does so.", }, {
     q: "What happens at the Roundtable?", a: "We spend two hours together on leadership practices. This includes learning new concepts, doing personal exercises, and sharing in group discussions. It also includes prayer and good coffee and probably too many enjoyable carbs. Sessions include looking at, for example, leadership agility, Kingdom economics, HR and legal realities, communications, sales, etc. There is no fee.", }, {
     q: "What are the Ten Modes of Elevated Leadership?", a: "They are the framework at the center of my book. The first six modes address the “knowns” of daily operations, and the last four engage the “unknown” as leaders step into God’s larger business.", }, {
-    q: "How do I start?", a: "Book an exploratory call with me, register for the next free Roundtable, or join the monthly webinar. Any of the three is a low-pressure first step, and none of them commits you to anything.", },
+    q: "How do I start?", a: "Book an exploratory call with me, or register for the next free Roundtable. Either one is a low-pressure first step, and neither commits you to anything.", },
 ];

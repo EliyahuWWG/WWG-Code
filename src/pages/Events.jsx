@@ -9,7 +9,7 @@ import Arrow from '../components/Arrow'
 import MaskLines from '../components/MaskLines'
 import Seo from '../components/Seo'
 import { breadcrumbSchema, roundtableEventSchema } from '../seo/schema'
-import { roundtableSponsorLabel, MEETUP, ROUNDTABLE_TIME } from '../data'
+import { roundtableSponsorLabel, ROUNDTABLE_TIME } from '../data'
 import { useSiteContent } from '../lib/siteContent'
 import { portableText } from '../lib/portableText'
 
@@ -26,8 +26,8 @@ export default function Events() {
   return (
     <>
       <Seo
-        title="Events, The Roundtable & Monthly Webinar | Working With God"
-        description="Free community events for Christian business leaders: the in-person Working With God Roundtable on the 3rd Wednesday each month near Chantilly, VA, and a monthly online webinar introducing the method."
+        title="Events & The Roundtable | Working With God"
+        description="Free community events for Christian business leaders: the in-person Working With God Roundtable on the 3rd Wednesday each month near Chantilly, VA."
         path="/events"
         schema={[breadcrumbSchema([{ name: 'Events', path: '/events' }]), roundtableEventSchema()]}
       />
@@ -35,8 +35,8 @@ export default function Events() {
       <section className="phero">
         <div className="container">
           <div className="eyebrow">Events</div>
-          <h1 className="h1 mt-3 balance"><MaskLines>Free ways to practice, in person and online.</MaskLines></h1>
-          <p className="lead">Two standing invitations: a monthly in-person Roundtable in Northern Virginia, and an online webinar that introduces the Working With God method.</p>
+          <h1 className="h1 mt-3 balance"><MaskLines>Free ways to practice, in person.</MaskLines></h1>
+          <p className="lead">A standing invitation: a monthly in-person Roundtable in Northern Virginia, for leaders who want God in the room when the real decisions get made.</p>
         </div>
       </section>
 
@@ -86,27 +86,6 @@ export default function Events() {
               </div>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* WEBINAR */}
-      <section className="section on-bone">
-        <div className="container">
-          <div className="sec-head">
-            <Reveal>
-              <h2 className="h2 maxw-60">The Monthly Webinar</h2>
-              <p className="mt-2 muted maxw-60">A 60-minute interactive introduction to the Working With God method, for leaders anywhere, no travel required.</p>
-            </Reveal>
-          </div>
-          <Reveal className="mt-4">
-            <ul className="ticks ticks-2">
-              <li>What the “Ten Modes of Elevated Leadership” are, in plain terms</li>
-              <li>How to tell which mode the decision in front of you actually needs</li>
-              <li>A worked example on a real business challenge: cash flow, succession planning, a new hire</li>
-              <li>Live Q&amp;A with Eliyahu</li>
-            </ul>
-            <div className="mt-4"><a href={MEETUP} target="_blank" rel="noopener" className="btn btn-line">Register on Meetup <Arrow /></a></div>
-          </Reveal>
         </div>
       </section>
 
